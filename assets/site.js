@@ -10,7 +10,7 @@ const G=!!window.gsap&&!reduce;
 const curtain=document.querySelector('.curtain');
 const ov=document.getElementById('ov'),mb=document.getElementById('mb');let open=false;
 
-function setMenu(o){open=o;mb.setAttribute('aria-expanded',o);document.querySelectorAll('.mbt').forEach(s=>s.textContent=o?'Close':'Menu');
+function setMenu(o){open=o;document.getElementById('hd').classList.toggle('mo',o);mb.setAttribute('aria-expanded',o);document.querySelectorAll('.mbt').forEach(s=>s.textContent=o?'Close':'Menu');
  if(!G){ov.style.visibility=o?'visible':'hidden';ov.style.clipPath=o?'inset(0)':'inset(0 0 100% 0)';return}
  if(o){gsap.set(ov,{visibility:'visible'});gsap.to(ov,{clipPath:'inset(0 0 0% 0)',duration:.9,ease:'expo.inOut'});gsap.fromTo('.ov li a',{yPercent:100},{yPercent:0,duration:1,stagger:.06,ease:'expo.out',delay:.35})}
  else{gsap.to(ov,{clipPath:'inset(0 0 100% 0)',duration:.7,ease:'expo.inOut',onComplete:()=>gsap.set(ov,{visibility:'hidden'})})}}
@@ -28,7 +28,7 @@ if(!G){curtain&&curtain.remove();}
 else{
  gsap.registerPlugin(ScrollTrigger,SplitText);
  const hd=document.getElementById('hd');let ly=scrollY,tk=false;
- addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{const y=scrollY;hd.classList.toggle('hide',y>ly&&y>200&&!open);ly=y;tk=false})},{passive:true});
+ addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{const y=scrollY;hd.classList.toggle('hide',y>ly&&y>200&&!open);hd.classList.toggle('sc',y>8);ly=y;tk=false})},{passive:true});
 
  /* entrance */
  const tl=gsap.timeline({defaults:{ease:'expo.out'}});

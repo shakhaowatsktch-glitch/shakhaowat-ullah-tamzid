@@ -234,3 +234,7 @@ html{scroll-behavior:smooth}
 .afg .af-w{grid-column:1/-1;aspect-ratio:3/2}
 .afc{margin-top:14px;font-size:13px;color:var(--mute)}
 @media(max-width:560px){.afg{grid-template-columns:1fr}}
+header{background:rgba(246,245,241,.72);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:transform .5s var(--e),border-color .4s,background .4s}
+header.sc{border-bottom-color:rgba(37,36,30,.08);background:rgba(246,245,241,.8)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){header{background:rgba(246,245,241,.96)}}
+header.mo{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:transparent}
