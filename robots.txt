@@ -1,0 +1,5 @@
+# Search engines and AI search assistants are welcome.
+User-agent: *
+Allow: /
+
+Sitemap: https://shakhaowatsktch-glitch.github.io/shakhaowat-ullah-tamzid/sitemap.xml
