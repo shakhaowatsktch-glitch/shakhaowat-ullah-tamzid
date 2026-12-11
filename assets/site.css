@@ -50,7 +50,7 @@ h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
 .draft{font-size:12px;color:var(--mute)}
 @media(max-width:820px){.htop{grid-template-columns:1fr}.htop .side{justify-self:start}}
 .media{border-radius:clamp(14px,1.6vw,22px);overflow:hidden;position:relative;background:var(--soft);aspect-ratio:16/8}
-.media img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover}
+.media img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
 .media .cap{position:absolute;left:16px;bottom:14px;z-index:2;font-size:12px;color:#fff;background:rgba(37,36,30,.45);backdrop-filter:blur(8px);padding:5px 10px;border-radius:99px}
 .media .cap a{text-decoration:underline;text-underline-offset:2px}
 .fb{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px;background:repeating-linear-gradient(90deg,transparent 0 79px,var(--line) 79px 80px)}
@@ -225,3 +225,12 @@ footer{background:var(--ink);color:var(--bg);border-radius:22px 22px 0 0;padding
 .pill.ghost:hover .pa{background:var(--bg);color:var(--ink)}
 .fc .pill .pa{background:var(--ink);color:var(--bg)}
 .fc .pill:hover{background:#fff}
+
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.afg{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,24px)}
+.afg figure{margin:0;border-radius:14px;overflow:hidden;background:var(--soft)}
+.afg img{display:block;width:100%;height:100%;object-fit:cover}
+.afg .af-w{grid-column:1/-1;aspect-ratio:3/2}
+.afc{margin-top:14px;font-size:13px;color:var(--mute)}
+@media(max-width:560px){.afg{grid-template-columns:1fr}}
