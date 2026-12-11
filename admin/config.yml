@@ -1,0 +1,281 @@
+# Site editor (Sveltia CMS). Every save is a commit to GitHub; the site rebuilds and goes live in about a minute.
+backend:
+  name: github
+  repo: shakhaowatsktch-glitch/shakhaowat-ullah-tamzid
+  branch: main
+  commit_messages:
+    create: "Add {{collection}} “{{slug}}” (site editor)"
+    update: "Update {{collection}} “{{slug}}” (site editor)"
+    delete: "Delete {{collection}} “{{slug}}” (site editor)"
+    uploadMedia: "Upload “{{path}}” (site editor)"
+    deleteMedia: "Delete “{{path}}” (site editor)"
+
+site_url: https://shakhaowatsktch-glitch.github.io/shakhaowat-ullah-tamzid/
+display_url: https://shakhaowatsktch-glitch.github.io/shakhaowat-ullah-tamzid/
+media_folder: img/uploads
+public_folder: img/uploads
+
+collections:
+  - name: work
+    label: Case studies
+    label_singular: Case study
+    description: Each case study is a section on the Work page. Order sets the position. The file name becomes the link anchor (work.html#name).
+    folder: content/work
+    format: json
+    extension: json
+    create: true
+    slug: "{{slug}}"
+    identifier_field: title
+    sortable_fields: [order, title]
+    summary: "{{order}}. {{title}}"
+    fields:
+      - {name: title, label: Title, widget: string}
+      - {name: order, label: Order on the page, widget: number, value_type: int, default: 10}
+      - {name: published, label: Show on the site, widget: boolean, default: true}
+      - {name: layout, label: Layout, widget: select, default: case, options: [{label: "Case study (context, what I did, result)", value: case}, {label: "Written study (image + essay)", value: essay}]}
+      - {name: meta, label: "Small line beside the title (client, year)", widget: string, required: false}
+      - {name: context, label: "Context (essay layout: first paragraph)", widget: text, required: false}
+      - {name: what_i_did, label: What I did, widget: text, required: false}
+      - {name: result, label: Result (leave empty to show the default note), widget: text, required: false}
+      - {name: video, label: Main video (16:9 MP4), widget: file, required: false, accept: video/mp4}
+      - {name: video_poster, label: Video cover image, widget: image, required: false}
+      - {name: video_label, label: Video description for screen readers, widget: string, required: false}
+      - {name: video_description, label: Video description for search engines, widget: text, required: false}
+      - {name: video_duration, label: "Video length (ISO, e.g. PT35S)", widget: string, required: false}
+      - {name: video_has_sound, label: Video has sound, widget: boolean, default: true}
+      - name: gallery_style
+        label: Gallery style
+        widget: select
+        default: photos
+        options: [{label: "Posters (4 per row, with captions)", value: posters}, {label: "Photos (2 per row, wide ones span the row)", value: photos}]
+      - name: gallery
+        label: Gallery
+        widget: list
+        required: false
+        summary: "{{fields.caption}} {{fields.alt}}"
+        fields:
+          - {name: image, label: Image, widget: image}
+          - {name: alt, label: Image description (alt text), widget: string}
+          - {name: caption, label: Caption, widget: string, required: false}
+          - {name: subcaption, label: Small caption, widget: string, required: false}
+          - {name: wide, label: Full width (photos style), widget: boolean, default: false}
+      - {name: gallery_note, label: Note under the gallery (e.g. photo credit), widget: string, required: false}
+      - name: promo
+        label: Vertical promo video block (optional)
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - {name: video, label: "Vertical video (9:16 MP4, plays muted)", widget: file, required: false, accept: video/mp4}
+          - {name: poster, label: Cover image, widget: image, required: false}
+          - {name: label, label: Video description for screen readers, widget: string, required: false}
+          - {name: duration, label: "Length (ISO, e.g. PT30S)", widget: string, required: false}
+          - {name: kicker, label: Small label, widget: string, required: false}
+          - {name: title, label: Title, widget: string, required: false}
+          - {name: text, label: Text, widget: text, required: false}
+          - name: frames
+            label: Frame strip
+            widget: list
+            required: false
+            fields:
+              - {name: image, label: Image, widget: image}
+              - {name: alt, label: Image description, widget: string}
+          - name: facts
+            label: Facts
+            widget: list
+            required: false
+            fields:
+              - {name: label, label: Label, widget: string}
+              - {name: value, label: Value, widget: string}
+      - {name: image, label: "Essay layout: image", widget: image, required: false}
+      - {name: image_alt, label: "Essay layout: image description", widget: string, required: false}
+      - {name: steps_title, label: "Essay layout: steps heading", widget: string, required: false}
+      - {name: steps, label: "Essay layout: steps", widget: list, required: false}
+      - {name: pull_quote, label: "Essay layout: pull quote", widget: text, required: false}
+      - {name: body_after, label: "Essay layout: closing paragraph", widget: text, required: false}
+      - {name: link, label: "Essay layout: link", widget: string, required: false}
+      - {name: link_label, label: "Essay layout: link text", widget: string, required: false}
+
+  - name: notes
+    label: Notes
+    label_singular: Note
+    description: Short pieces shown on the Notes page and the home page.
+    folder: content/notes
+    format: json
+    extension: json
+    create: true
+    slug: "{{slug}}"
+    identifier_field: title
+    sortable_fields: [order, title]
+    summary: "{{order}}. {{title}}"
+    fields:
+      - {name: title, label: Title, widget: string}
+      - {name: summary, label: Summary, widget: text}
+      - {name: tag, label: Topic tag, widget: string, required: false}
+      - {name: link, label: Link (e.g. the LinkedIn post), widget: string, required: false}
+      - {name: order, label: Order (1 = first), widget: number, value_type: int, default: 1}
+      - {name: published, label: Show on the site, widget: boolean, default: true}
+
+  - name: pages
+    label: Pages and settings
+    editor: {preview: false}
+    files:
+      - name: settings
+        label: Site settings, navigation, footer and SEO
+        file: content/settings.json
+        format: json
+        fields:
+          - {name: name, label: Full name, widget: string}
+          - {name: logo_text, label: Logo text, widget: string}
+          - {name: role, label: Role (used in page titles), widget: string}
+          - {name: home_title, label: Home page browser and search title, widget: string}
+          - {name: location, label: Location, widget: string}
+          - {name: timezone, label: Time zone for the clock, widget: string, default: Asia/Dhaka}
+          - {name: domain, label: "Live site address (no trailing slash)", widget: string, hint: "Used for search links and the sitemap. Change it if you move to your own domain."}
+          - {name: linkedin, label: LinkedIn URL, widget: string, required: false}
+          - {name: email, label: Email (shown on the Contact page), widget: string, required: false}
+          - name: other_links
+            label: Other links (Instagram, Behance...)
+            widget: list
+            required: false
+            fields:
+              - {name: label, label: Name, widget: string}
+              - {name: url, label: URL, widget: string}
+              - {name: handle, label: Text to show, widget: string, required: false}
+          - name: nav
+            label: Navigation
+            widget: list
+            fields:
+              - {name: label, label: Label, widget: string}
+              - {name: page, label: Page, widget: select, options: [index.html, work.html, about.html, notes.html, contact.html]}
+              - {name: menu_note, label: Small note in the phone menu, widget: string, required: false}
+          - {name: header_cta, label: Header button text, widget: string}
+          - {name: menu_cta_note, label: Phone menu note for the button, widget: string, required: false}
+          - {name: footer_heading, label: Footer heading, widget: string}
+          - {name: footer_cta, label: Footer button text, widget: string}
+          - {name: footer_name, label: Big name in the footer, widget: string}
+          - {name: credits, label: Photo credits line, widget: string, required: false}
+          - {name: share_image, label: "Share image (1200x630, shown on LinkedIn/WhatsApp)", widget: image}
+          - name: person
+            label: Search engine profile (structured data)
+            widget: object
+            collapsed: true
+            fields:
+              - {name: job_title, label: Job title, widget: string}
+              - {name: description, label: Description, widget: text}
+              - {name: works_for, label: Works for, widget: string}
+              - {name: alumni_of, label: University, widget: string}
+              - {name: alternate_names, label: Other spellings of your name, widget: list}
+              - {name: knows_about, label: Topics you know about, widget: list}
+      - name: home
+        label: Home page
+        file: content/home.json
+        format: json
+        fields:
+          - {name: seo_description, label: Search description, widget: text}
+          - {name: headline, label: Headline, widget: text}
+          - {name: intro_lead, label: Intro (bold part), widget: string}
+          - {name: intro, label: Intro, widget: text}
+          - {name: button, label: Button text, widget: string}
+          - {name: hero_image, label: Hero image, widget: image}
+          - {name: hero_alt, label: Hero image description, widget: string}
+          - {name: hero_caption, label: Hero caption, widget: string, required: false}
+          - {name: hero_focus, label: "Hero focus point (e.g. 50% 12% = centre, near top)", widget: string, default: "50% 50%"}
+          - {name: questions_title, label: Questions heading, widget: string}
+          - {name: questions, label: Questions, widget: list}
+          - {name: fields_title, label: Fields heading, widget: string}
+          - {name: fields_subtitle, label: Fields subheading, widget: string}
+          - name: fields
+            label: Fields of work
+            widget: list
+            fields:
+              - {name: title, label: Title, widget: string}
+              - {name: text, label: Text, widget: string}
+              - {name: image, label: Thumbnail, widget: image}
+          - {name: work_title, label: Selected work heading, widget: string}
+          - {name: work_subtitle, label: Selected work subheading, widget: string}
+          - name: featured
+            label: Featured work cards
+            widget: list
+            fields:
+              - {name: case_study, label: Case study, widget: relation, collection: work, search_fields: [title], value_field: "{{slug}}", display_fields: [title]}
+              - {name: image, label: Card image, widget: image}
+              - {name: alt, label: Image description, widget: string}
+              - {name: kicker, label: Small label, widget: string}
+              - {name: title, label: Card title, widget: string}
+              - {name: dark, label: Dark card, widget: boolean, default: false}
+          - {name: notes_title, label: Notes heading, widget: string}
+          - {name: notes_count, label: How many notes to show, widget: number, value_type: int, default: 3}
+      - name: about
+        label: About page
+        file: content/about.json
+        format: json
+        fields:
+          - {name: seo_description, label: Search description, widget: text}
+          - {name: label, label: Small label, widget: string}
+          - {name: heading_lines, label: Heading lines, widget: list}
+          - {name: portrait, label: Portrait, widget: image}
+          - {name: portrait_alt, label: Portrait description, widget: string}
+          - {name: intro, label: Intro paragraphs, widget: list, field: {name: paragraph, label: Paragraph, widget: text}}
+          - {name: statement, label: Statement, widget: string}
+          - {name: experience_title, label: Experience heading, widget: string}
+          - {name: experience_subtitle, label: Experience subheading, widget: string}
+          - name: experience
+            label: Experience
+            widget: list
+            fields:
+              - {name: when, label: When, widget: string}
+              - {name: title, label: Title, widget: string}
+              - {name: org, label: Organisation, widget: string}
+              - {name: text, label: Text, widget: text, required: false}
+              - {name: points, label: Points, widget: list, required: false}
+          - {name: education_title, label: Education heading, widget: string}
+          - {name: education_subtitle, label: Education subheading, widget: string}
+          - name: education
+            label: Education
+            widget: list
+            fields:
+              - {name: when, label: When, widget: string}
+              - {name: title, label: Title, widget: string}
+              - {name: org, label: Organisation, widget: string}
+              - {name: text, label: Text, widget: text, required: false}
+              - {name: points, label: Points, widget: list, required: false}
+          - {name: thoughts_title, label: Thoughts heading, widget: string}
+          - {name: thoughts_subtitle, label: Thoughts subheading, widget: string}
+          - name: thoughts
+            label: Things I think about
+            widget: list
+            fields:
+              - {name: title, label: Title, widget: string}
+              - {name: text, label: Text, widget: string}
+          - {name: principles_title, label: Principles heading, widget: string}
+          - {name: principles_subtitle, label: Principles subheading, widget: string}
+          - {name: principles, label: Principles, widget: list}
+      - name: work_page
+        label: Work page intro
+        file: content/work-page.json
+        format: json
+        fields:
+          - {name: seo_description, label: Search description, widget: text}
+          - {name: label, label: Small label, widget: string}
+          - {name: heading_lines, label: Heading lines, widget: list}
+          - {name: lead, label: Intro, widget: text}
+          - {name: empty_result, label: Text when a result is empty, widget: string}
+      - name: notes_page
+        label: Notes page intro
+        file: content/notes-page.json
+        format: json
+        fields:
+          - {name: seo_description, label: Search description, widget: text}
+          - {name: label, label: Small label, widget: string}
+          - {name: heading_lines, label: Heading lines, widget: list}
+          - {name: lead, label: Intro, widget: text}
+      - name: contact
+        label: Contact page
+        file: content/contact.json
+        format: json
+        fields:
+          - {name: seo_description, label: Search description, widget: text}
+          - {name: label, label: Small label, widget: string}
+          - {name: heading_lines, label: Heading lines, widget: list}
+          - {name: lead, label: Intro, widget: text}

@@ -1,0 +1,90 @@
+{
+  "seo_description": "About Shakhaowat Ullah Tamzid: brand, creative and business. Business Strategy Specialist at SkyTech Global, graphic designer at SkyLight Global, BBA at Shanto-Mariam University of Creative Technology (2024 to 2028).",
+  "label": "About",
+  "heading_lines": [
+    "Here's me without the",
+    "corporate introduction."
+  ],
+  "portrait": "img/me.jpg",
+  "portrait_alt": "Portrait of Shakhaowat Ullah Tamzid, black and white",
+  "intro": [
+    "I'm Shakhaowat Ullah Tamzid. I work around brands, creativity, communication and business, and I like asking questions.",
+    "My work has taken me through branding, creative direction, content strategy, marketing, research, visual communication and business development. I'm still learning how those pieces connect, and that's the part I enjoy: when creativity stops being just design, when strategy stops being a slide deck, and when business stops being numbers on a spreadsheet.",
+    "I don't think strong brands come from one great campaign. They're built slowly, through clarity, consistency, good decisions and people who care. I want to work with people who build things with intention. Not just louder. Better."
+  ],
+  "statement": "I want my capabilities to speak louder than my titles.",
+  "experience_title": "Experience",
+  "experience_subtitle": "Current roles.",
+  "experience": [
+    {
+      "when": "Jun 2026 to now",
+      "title": "Business Strategy Specialist",
+      "org": "SkyTech Global, full-time",
+      "text": "Trying to answer three questions: where are we now, where are we trying to go, and what's stopping us from getting there?",
+      "points": [
+        "Brand positioning and communication",
+        "Business and growth strategy",
+        "Content and creative direction",
+        "Market and competitor research",
+        "Digital presence and brand development"
+      ]
+    },
+    {
+      "when": "Jun 2026 to now",
+      "title": "Graphic Designer",
+      "org": "SkyLight Global, full-time",
+      "text": "Visual design and online graphics, mainly in Adobe Photoshop.",
+      "points": []
+    }
+  ],
+  "education_title": "Education",
+  "education_subtitle": "Learning how businesses work, and how the people inside them work.",
+  "education": [
+    {
+      "when": "Apr 2024 to Apr 2028",
+      "title": "Bachelor of Business Administration",
+      "org": "Shanto-Mariam University of Creative Technology",
+      "text": "Grade: 3.80. Member of the DBA Communication Club. Interested in where business, branding, communication and creativity meet.",
+      "points": []
+    }
+  ],
+  "thoughts_title": "Things I think about",
+  "thoughts_subtitle": "From my notes.",
+  "thoughts": [
+    {
+      "title": "Human brands",
+      "text": "Why some brands feel human and others feel like advertisements."
+    },
+    {
+      "title": "Design is not communication",
+      "text": "Why good design doesn't automatically mean good communication."
+    },
+    {
+      "title": "Trust",
+      "text": "How people decide what to trust."
+    },
+    {
+      "title": "Clarity",
+      "text": "Why clarity is underrated."
+    },
+    {
+      "title": "Creativity that grows",
+      "text": "How creativity can actually help businesses grow."
+    },
+    {
+      "title": "The algorithm",
+      "text": "Why we're all pretending we understand LinkedIn's algorithm."
+    }
+  ],
+  "principles_title": "How I work",
+  "principles_subtitle": "Rules I hold my own work to.",
+  "principles": [
+    "Substance over appearance",
+    "Evidence over assumptions",
+    "Execution over endless planning",
+    "Commercial value over vanity metrics",
+    "Independent thinking over conformity",
+    "Long-term capability over temporary recognition",
+    "Clear communication over unnecessary complexity"
+  ]
+}

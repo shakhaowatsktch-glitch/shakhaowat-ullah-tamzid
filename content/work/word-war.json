@@ -1,0 +1,118 @@
+{
+  "published": true,
+  "layout": "case",
+  "video": "",
+  "video_poster": "",
+  "video_label": "",
+  "video_has_sound": true,
+  "gallery_style": "posters",
+  "gallery": [
+    {
+      "image": "work/ww-nexus.jpg",
+      "alt": "Word War 2026 team poster: Nexus, Department of Business Administration",
+      "caption": "Nexus",
+      "subcaption": "Business Administration",
+      "wide": false
+    },
+    {
+      "image": "work/ww-mind-force.jpg",
+      "alt": "Word War 2026 team poster: Mind Force, Department of Business Administration",
+      "caption": "Mind Force",
+      "subcaption": "Business Administration",
+      "wide": false
+    },
+    {
+      "image": "work/ww-beyond.jpg",
+      "alt": "Word War 2026 team poster: Beyond, Department of Bangla",
+      "caption": "Beyond",
+      "subcaption": "Bangla",
+      "wide": false
+    },
+    {
+      "image": "work/ww-the-van.jpg",
+      "alt": "Word War 2026 team poster: The Vanguards, Department of Apparel Manufacturing Management and Technology",
+      "caption": "The Vanguards",
+      "subcaption": "Apparel Manufacturing Management and Technology",
+      "wide": false
+    },
+    {
+      "image": "work/ww-voice-of-reasons.jpg",
+      "alt": "Word War 2026 team poster: Voice of Reasons, Department of Law",
+      "caption": "Voice of Reasons",
+      "subcaption": "Law",
+      "wide": false
+    },
+    {
+      "image": "work/ww-fdt-titans.jpg",
+      "alt": "Word War 2026 team poster: FDT Titans, Department of Fashion Design and Technology",
+      "caption": "FDT Titans",
+      "subcaption": "Fashion Design and Technology",
+      "wide": false
+    },
+    {
+      "image": "work/ww-fdt-voice.jpg",
+      "alt": "Word War 2026 team poster: FDT Voices, Department of Fashion Design and Technology",
+      "caption": "FDT Voices",
+      "subcaption": "Fashion Design and Technology",
+      "wide": false
+    },
+    {
+      "image": "work/ww-legal-sparks.jpg",
+      "alt": "Word War 2026 team poster: Legal Sparks, Department of Law",
+      "caption": "Legal Sparks",
+      "subcaption": "Law",
+      "wide": false
+    }
+  ],
+  "promo": {
+    "video": "media/wordwar.mp4",
+    "poster": "media/wordwar-poster.jpg",
+    "label": "Word War 2026 promo video, 30 seconds, no sound",
+    "duration": "PT30S",
+    "kicker": "Promo, 9:16",
+    "title": "\"One word can spark a war.\"",
+    "text": "The vertical promo made the format feel like a fight night: Asian Parliamentary debate, teams of three, five minutes to speak, three to reply, in Bangla or English.",
+    "frames": [
+      {
+        "image": "media/f2.jpg",
+        "alt": "Frame: One word can spark a war"
+      },
+      {
+        "image": "media/f7.jpg",
+        "alt": "Frame from the promo"
+      },
+      {
+        "image": "media/f18.jpg",
+        "alt": "Frame from the promo"
+      },
+      {
+        "image": "media/f25.jpg",
+        "alt": "Closing frame with the event wordmark"
+      }
+    ],
+    "facts": [
+      {
+        "label": "For",
+        "value": "DBACC, SMUCT"
+      },
+      {
+        "label": "Event",
+        "value": "12 to 14 Dec 2026"
+      }
+    ]
+  },
+  "image": "",
+  "image_alt": "",
+  "steps_title": "",
+  "steps": [],
+  "pull_quote": "",
+  "body_after": "",
+  "link": "",
+  "link_label": "",
+  "order": 2,
+  "title": "Word War 2026 campaign",
+  "meta": "DBA Communication Club, SMUCT. Active campaign, December 2026.",
+  "context": "Word War 2026 is an inter-university debate event run by the DBA Communication Club (DBACC) at Shanto-Mariam University of Creative Technology, with the line \"One word can spark a war.\" Teams from different departments needed to be introduced in a way that built anticipation.",
+  "what_i_did": "A team-introduction series: one poster per team, each with the team name in a serif display face, the department, a shared stage-light backdrop, the Word War mark and a short team line. Plus a 30-second vertical promo in kinetic type.",
+  "result": ""
+}

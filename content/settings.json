@@ -1,0 +1,60 @@
+{
+  "name": "Shakhaowat Ullah Tamzid",
+  "logo_text": "Tamzid",
+  "role": "Brand and Creative Strategist",
+  "location": "Dhaka, Bangladesh",
+  "timezone": "Asia/Dhaka",
+  "domain": "https://shakhaowatsktch-glitch.github.io/shakhaowat-ullah-tamzid",
+  "linkedin": "https://www.linkedin.com/in/sakhawat-ullah-tamjid",
+  "email": "",
+  "other_links": [],
+  "nav": [
+    {
+      "label": "Home",
+      "page": "index.html",
+      "menu_note": "Start here"
+    },
+    {
+      "label": "Work",
+      "page": "work.html",
+      "menu_note": "Projects and studies"
+    },
+    {
+      "label": "About",
+      "page": "about.html",
+      "menu_note": "Roles and education"
+    },
+    {
+      "label": "Notes",
+      "page": "notes.html",
+      "menu_note": "Writing"
+    }
+  ],
+  "header_cta": "Get in touch",
+  "menu_cta_note": "Say hello",
+  "footer_heading": "Let's build something with intention.",
+  "footer_cta": "Start a conversation",
+  "footer_name": "Shakhaowat Ullah Tamzid",
+  "credits": "Portrait and AFrame photos: own. Stock photos via Pexels.",
+  "share_image": "assets/og.jpg",
+  "home_title": "Shakhaowat Ullah Tamzid | Brand and Creative Strategist, Dhaka",
+  "person": {
+    "job_title": "Business Strategy Specialist",
+    "description": "Brand and creative strategist in Dhaka, Bangladesh. BBA student at Shanto-Mariam University of Creative Technology.",
+    "works_for": "SkyTech Global",
+    "alumni_of": "Shanto-Mariam University of Creative Technology",
+    "alternate_names": [
+      "Sakhawat Ullah Tamjid",
+      "Shakhaowat SKTCH"
+    ],
+    "knows_about": [
+      "Brand strategy",
+      "Creative direction",
+      "Business strategy",
+      "Marketing",
+      "Visual communication",
+      "Market research",
+      "Photography"
+    ]
+  }
+}

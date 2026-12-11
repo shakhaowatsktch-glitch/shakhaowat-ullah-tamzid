@@ -1,0 +1,81 @@
+{
+  "seo_description": "Shakhaowat Ullah Tamzid works across brand, creative and business: brand positioning, growth strategy and creative direction. Business Strategy Specialist at SkyTech Global and BBA student in Dhaka.",
+  "headline": "Turning ideas into things people understand, remember and care about.",
+  "intro_lead": "Brand and creative strategist in Dhaka.",
+  "intro": "I help growing businesses become easier to understand and choose, by joining the business strategy with the creative work that carries it. Business Strategy Specialist at SkyTech Global; BBA student at Shanto-Mariam University of Creative Technology.",
+  "button": "More about me",
+  "hero_image": "img/aframe-cyan.jpg",
+  "hero_alt": "Model in a flowing cyan dress against a grey studio backdrop",
+  "hero_caption": "Photo: AFrame",
+  "hero_focus": "50% 12%",
+  "questions_title": "Three questions I ask of every brand",
+  "questions": [
+    "Why does this brand exist?",
+    "Who is it actually for?",
+    "Why should anyone care?"
+  ],
+  "fields_title": "What I work on",
+  "fields_subtitle": "Where branding, communication, strategy and business growth connect.",
+  "fields": [
+    {
+      "title": "Brand positioning",
+      "text": "Why does this brand exist, who is it for, and why should anyone care.",
+      "image": "img/brand.jpg"
+    },
+    {
+      "title": "Business and growth strategy",
+      "text": "Where are we now, where are we going, and what's stopping us.",
+      "image": "img/strategy.jpg"
+    },
+    {
+      "title": "Creative direction",
+      "text": "Setting the idea and the look before anyone opens a design tool.",
+      "image": "media/f2.jpg"
+    },
+    {
+      "title": "Market and competitor research",
+      "text": "Reading markets and rivals to find the opportunity that makes sense.",
+      "image": "img/research.jpg"
+    },
+    {
+      "title": "Visual communication",
+      "text": "Design, photography and video that make an idea easy to understand.",
+      "image": "img/camera.jpg"
+    },
+    {
+      "title": "Writing",
+      "text": "Plain-language thinking about brands and business, published on LinkedIn.",
+      "image": "img/writing.jpg"
+    }
+  ],
+  "work_title": "Selected work",
+  "work_subtitle": "A company award film, a university campaign and portrait photography.",
+  "featured": [
+    {
+      "case_study": "skytech",
+      "image": "work/skytech-award-poster.jpg",
+      "alt": "SkyTech Global's National SME Award film: Technology-Driven Entrepreneur of the Year",
+      "kicker": "Film, SkyTech Global",
+      "title": "National SME Award film",
+      "dark": true
+    },
+    {
+      "case_study": "word-war",
+      "image": "work/ww-nexus.jpg",
+      "alt": "Word War 2026 team poster for Nexus, Department of Business Administration",
+      "kicker": "Campaign, DBACC",
+      "title": "Word War 2026 campaign",
+      "dark": false
+    },
+    {
+      "case_study": "aframe",
+      "image": "img/aframe-pop-1.jpg",
+      "alt": "Portrait of a model with blue sunglasses and a lollipop, by AFrame",
+      "kicker": "Photography, AFrame",
+      "title": "AFrame portrait and bridal work",
+      "dark": false
+    }
+  ],
+  "notes_title": "Recent notes",
+  "notes_count": 3
+}

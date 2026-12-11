@@ -1,0 +1,62 @@
+{
+  "published": true,
+  "layout": "case",
+  "video": "",
+  "video_poster": "",
+  "video_label": "",
+  "video_has_sound": true,
+  "gallery_style": "photos",
+  "gallery": [
+    {
+      "image": "img/aframe-bridal-1.jpg",
+      "alt": "Bride in a red and gold lehenga reclining in a dim, candle-lit room",
+      "caption": "",
+      "subcaption": "",
+      "wide": true
+    },
+    {
+      "image": "img/aframe-pop-1.jpg",
+      "alt": "Portrait of a model with blue sunglasses on her head, holding a rainbow lollipop",
+      "caption": "",
+      "subcaption": "",
+      "wide": false
+    },
+    {
+      "image": "img/aframe-pop-2.jpg",
+      "alt": "Portrait of a model with green sunglasses pointing at the camera",
+      "caption": "",
+      "subcaption": "",
+      "wide": false
+    },
+    {
+      "image": "img/aframe-bridal-2.jpg",
+      "alt": "Bride seated by candlelight holding a small lamp",
+      "caption": "",
+      "subcaption": "",
+      "wide": false
+    },
+    {
+      "image": "img/aframe-bridal-3.jpg",
+      "alt": "Bride resting on a red dupatta in a moody interior",
+      "caption": "",
+      "subcaption": "",
+      "wide": false
+    }
+  ],
+  "promo": null,
+  "image": "",
+  "image_alt": "",
+  "steps_title": "",
+  "steps": [],
+  "pull_quote": "",
+  "body_after": "",
+  "link": "",
+  "link_label": "",
+  "order": 3,
+  "title": "AFrame photography",
+  "meta": "AFrame, a photography house I worked at with my brother.",
+  "context": "AFrame is a photography house I worked at with my brother, making fashion, portrait and bridal pictures for clients in Bangladesh.",
+  "what_i_did": "Studio fashion, colourful editorial portraits and low-light bridal sessions, each with its own mood, styling and colour.",
+  "result": "",
+  "gallery_note": "Photos: AFrame."
+}
