@@ -238,3 +238,15 @@ header{background:rgba(246,245,241,.72);-webkit-backdrop-filter:saturate(1.4) bl
 header.sc{border-bottom-color:rgba(37,36,30,.08);background:rgba(246,245,241,.8)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){header{background:rgba(246,245,241,.96)}}
 header.mo{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:transparent}
+
+/* full case study pages */
+.sfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px 28px;margin:clamp(32px,5vh,56px) 0 0;padding-top:24px;border-top:1px solid var(--line)}
+.sfacts dt{font-size:12px;color:var(--mute)}.sfacts dd{margin:4px 0 0;font-size:15px;font-weight:500;line-height:1.4}
+.story .ss{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(20px,4vw,64px);padding:clamp(32px,5vh,56px) 0;border-top:1px solid var(--line)}
+.story .ss h2{margin:0;font-weight:400;font-size:clamp(24px,2.2vw,32px);letter-spacing:-.035em;line-height:1.1}
+.story .sb p{font-size:clamp(17px,1.3vw,19px);color:#3f3d35;margin:0 0 16px;max-width:60ch}
+.sfig{margin:24px 0 0;max-width:520px}.sfig img{width:100%;height:auto;border-radius:14px;display:block}
+.sfig figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+mark.tbc{background:#ffe9a8;color:inherit;padding:0 3px;border-radius:3px}
+.dbanner{position:fixed;bottom:0;left:0;right:0;z-index:60;background:#ffe9a8;color:var(--ink);text-align:center;font-size:13px;padding:8px 16px}
+@media(max-width:860px){.story .ss{grid-template-columns:1fr}}

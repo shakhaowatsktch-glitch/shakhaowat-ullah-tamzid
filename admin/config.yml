@@ -95,6 +95,37 @@ collections:
       - {name: body_after, label: "Essay layout: closing paragraph", widget: text, required: false}
       - {name: link, label: "Essay layout: link", widget: string, required: false}
       - {name: link_label, label: "Essay layout: link text", widget: string, required: false}
+      - name: story
+        label: Full case study page (optional)
+        hint: "Builds its own page (case-NAME.html) with a link from the Work page. Text in [[double brackets]] shows highlighted as a fact still to confirm."
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - {name: published, label: Show this page on the site, widget: boolean, default: false}
+          - {name: label, label: Small label above the title, widget: string, required: false, default: Case study}
+          - {name: dek, label: Opening line under the title, widget: text, required: false}
+          - {name: seo_description, label: Search description, widget: text, required: false}
+          - {name: date, label: "Published date (YYYY-MM-DD)", widget: string, required: false}
+          - {name: link_label, label: Text of the link on the Work page, widget: string, required: false, default: Read the full case study}
+          - name: facts
+            label: Facts row (client, role, deliverables, dates)
+            widget: list
+            required: false
+            fields:
+              - {name: label, label: Label, widget: string}
+              - {name: value, label: Value, widget: string}
+          - name: sections
+            label: Sections
+            widget: list
+            required: false
+            summary: "{{fields.heading}}"
+            fields:
+              - {name: heading, label: Heading, widget: string}
+              - {name: body, label: "Text (blank line between paragraphs)", widget: text}
+              - {name: image, label: Image, widget: image, required: false}
+              - {name: image_alt, label: Image description, widget: string, required: false}
+              - {name: caption, label: Caption, widget: string, required: false}
 
   - name: notes
     label: Notes
