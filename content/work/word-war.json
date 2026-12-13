@@ -114,5 +114,68 @@
   "meta": "DBA Communication Club, SMUCT. Active campaign, December 2026.",
   "context": "Word War 2026 is an inter-university debate event run by the DBA Communication Club (DBACC) at Shanto-Mariam University of Creative Technology, with the line \"One word can spark a war.\" Teams from different departments needed to be introduced in a way that built anticipation.",
   "what_i_did": "A team-introduction series: one poster per team, each with the team name in a serif display face, the department, a shared stage-light backdrop, the Word War mark and a short team line. Plus a 30-second vertical promo in kinetic type.",
-  "result": ""
+  "result": "",
+  "story": {
+    "published": false,
+    "label": "Case study",
+    "link_label": "Read the full case study",
+    "date": "",
+    "dek": "How a campus debate event was promoted like a fight night: introduce the fighters before the fight, with one visual system for eight teams and a promo built to work on mute.",
+    "seo_description": "Word War 2026 case study: the team-introduction poster series and vertical promo for the DBA Communication Club's debate event at SMUCT, Dhaka.",
+    "facts": [
+      {
+        "label": "Client",
+        "value": "DBA Communication Club (DBACC), Shanto-Mariam University of Creative Technology"
+      },
+      {
+        "label": "My role",
+        "value": "[[Your exact role: concept, line, poster design, promo edit, photography? Solo or with a team?]]"
+      },
+      {
+        "label": "Delivered",
+        "value": "8 team posters (4:5) and a 30-second vertical promo (9:16)"
+      },
+      {
+        "label": "Event",
+        "value": "12 to 14 Dec 2026: workshop, preliminary rounds, grand finale"
+      },
+      {
+        "label": "Timeline",
+        "value": "[[How long from brief to first post?]]"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The brief",
+        "body": "Word War 2026 is a three-day debate event run by the DBA Communication Club at SMUCT: a workshop and training day, then preliminary rounds in Asian Parliamentary debate and a solo round called Survival Clash, then a grand finale and award ceremony. Teams of three speak for five minutes and reply for three, in Bangla or English.\n\n[[What the club actually asked for, in their words. Who gave the brief, and what problem were they worried about: registrations, turnout, or getting departments to care?]]\n\n[[Confirm the scope: the posters show teams from SMUCT departments. Was the event open to other universities, or between departments?]]"
+      },
+      {
+        "heading": "The idea",
+        "body": "Most campus events are announced with one poster: a name, a date and a room. That tells people when something happens, not why they should care.\n\nFight nights work differently. The promotion is about the fighters before it is about the fight, so the audience has someone to back before the first round. The line \"One word can spark a war.\" set that tone, and the campaign followed it: introduce every team as a contender, then announce the event.\n\n[[Did you write the line, or did it come from the club? Was the fight-night idea yours?]]"
+      },
+      {
+        "heading": "One system, eight teams",
+        "body": "Every poster uses the same frame: a stage-light backdrop, the team name in a large serif display face, the department underneath, the Word War mark and a short team line. Only the photo, the name and the line change.\n\nThe fixed frame makes eight separate posts read as one campaign when they appear in a feed one after another. The serif type gives each team the weight of a title card rather than a class photo. Naming the department under every team gives each department its own post to share.\n\n[[Did the department posts actually get shared by those departments? If you can see shares or comments, note them here.]]",
+        "image": "work/ww-beyond.jpg",
+        "image_alt": "Word War 2026 team poster for Beyond, Department of Bangla",
+        "caption": "Beyond, Department of Bangla. Same frame, different contender."
+      },
+      {
+        "heading": "A promo built for mute",
+        "body": "The 30-second vertical promo uses kinetic type and no sound, because most people scroll short video on mute. It has to explain the event in the time a thumb pauses: the line, the two formats, the rules, and the three days.\n\n[[Where did the promo run: Facebook, Instagram, the club page, WhatsApp groups?]]"
+      },
+      {
+        "heading": "How it was made",
+        "body": "[[Tools you used, who photographed the teams, how many rounds of feedback, and anything that went wrong and how you fixed it. Two or three honest sentences beat a long list.]]"
+      },
+      {
+        "heading": "What came of it",
+        "body": "[[Only real, checked figures. For example: teams registered, people at the finale, reach or views on the posts and promo, shares by departments, anything the club said afterwards. If a number wasn't measured, say so.]]"
+      },
+      {
+        "heading": "What I'd do differently",
+        "body": "[[One or two lessons in your own words. For example: start earlier, plan the results post before the event, or measure something specific from day one.]]"
+      }
+    ]
+  }
 }

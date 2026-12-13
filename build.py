@@ -3,6 +3,7 @@
 
 Run: python3 build.py            (uses the domain in content/settings.json)
      python3 build.py --local    (relative links only, for a local preview)
+     python3 build.py --local --drafts   (also builds unpublished case study pages, marked DRAFT)
 Needs Pillow for image optimisation: pip install pillow
 """
 import html, json, os, re, shutil, sys, glob
@@ -11,6 +12,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 os.chdir(ROOT)
 OUT = os.path.join(ROOT, "_site")
 LOCAL = "--local" in sys.argv
+DRAFTS = "--drafts" in sys.argv
 
 def load(p):
     with open(p, encoding="utf-8") as f:
@@ -23,6 +25,15 @@ WORK = sorted([dict(load(p), slug=os.path.basename(p)[:-5]) for p in glob.glob("
 WORK = [w for w in WORK if w.get("published", True)]
 NOTES = sorted([load(p) for p in glob.glob("content/notes/*.json")], key=lambda x: x.get("order", 99))
 NOTES = [n for n in NOTES if n.get("published", True)]
+DRAFT_PAGES = set()
+
+def has_story(w):
+    st = w.get("story") or {}
+    return bool(st.get("sections")) and (st.get("published") or DRAFTS)
+
+def story_file(w):
+    return f'case-{w["slug"]}.html'
+
 DOMAIN = "" if LOCAL else (S.get("domain") or "").rstrip("/")
 NAME = S["name"]
 
@@ -304,10 +315,57 @@ def case_section(w, i):
   <div class="sh"><h2 id="{hid}" class="sp">{e(w["title"])}</h2><p>{e(w.get("meta"))}</p></div>
   {video}
   {cs_columns(w, mb=not video)}
+  {story_link(w)}
   {gal}
   {promo(w.get("promo"))}
  </div>
 </section>'''
+
+def story_link(w):
+    if not has_story(w):
+        return ""
+    return f'<p class="rv" style="margin:0 0 clamp(28px,4vh,48px)"><a class="pill ghost" href="{story_file(w)}">{btn((w.get("story") or {}).get("link_label") or "Read the full case study")}</a></p>'
+
+# ---------- full case study pages ----------
+def rich(t):
+    """Escape, then show [[...]] as a highlighted 'to confirm' marker (drafts only)."""
+    t = e(t)
+    return re.sub(r"\[\[(.+?)\]\]", r'<mark class="tbc">\1</mark>', t)
+
+def paras(t):
+    return "".join(f"<p>{rich(x.strip())}</p>" for x in re.split(r"\n\s*\n", t or "") if x.strip())
+
+def story_page(w):
+    st = w["story"]
+    draft = not st.get("published")
+    facts = "".join(f'<div><dt>{e(f["label"])}</dt><dd>{rich(f["value"])}</dd></div>' for f in st.get("facts", []))
+    secs = ""
+    for i, sec in enumerate(st.get("sections", [])):
+        fig = ""
+        if sec.get("image"):
+            cap = f'<figcaption>{e(sec["caption"])}</figcaption>' if sec.get("caption") else ""
+            fig = f'<figure class="sfig rv">{img(sec["image"], sec.get("image_alt", ""), sizes="(max-width: 760px) 100vw, 60vw")}{cap}</figure>'
+        secs += f'''<section class="ss rv" aria-labelledby="s{i}"><h2 id="s{i}">{e(sec["heading"])}</h2><div class="sb">{paras(sec.get("body"))}{fig}</div></section>'''
+    banner = '<div class="dbanner">Draft, not published. Highlighted text still needs a real fact.</div>' if draft else ""
+    nxt = f'<a class="pill ghost" href="work.html#{e(w["slug"])}">{btn("Back to all work")}</a>'
+    body = banner + phero(st.get("label") or "Case study", [w["title"]], st.get("dek") or w.get("context")) + f'''
+  {f'<dl class="sfacts hin">{facts}</dl>' if facts else ""}
+ </div>
+</section>
+<section class="sec" aria-label="Case study">
+ <div class="wrap story">
+  {secs}
+  {gallery(w)}
+  {promo(w.get("promo"))}
+  <p style="margin-top:clamp(40px,6vh,72px)">{nxt}</p>
+ </div>
+</section>'''
+    ld = {"@context": "https://schema.org", "@type": "Article", "headline": w["title"], "description": st.get("dek") or w.get("context", ""),
+          "author": {"@type": "Person", "name": NAME}}
+    if st.get("date"):
+        ld["datePublished"] = st["date"]
+    desc = st.get("seo_description") or st.get("dek") or w.get("context", "")
+    return page(story_file(w), w["title"] + " case study", desc, body, json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"))
 
 def work():
     vids = []
@@ -414,6 +472,11 @@ def main():
         os.makedirs(os.path.join(OUT, os.path.dirname(v)), exist_ok=True)
         shutil.copy(v, os.path.join(OUT, v))
     pages = {"index.html": home(), "work.html": work(), "about.html": about(), "notes.html": notes(), "contact.html": contact()}
+    for w in WORK:
+        if has_story(w):
+            pages[story_file(w)] = story_page(w)
+            if not w["story"].get("published"):
+                DRAFT_PAGES.add(story_file(w))
     for fn, h in pages.items():
         with open(os.path.join(OUT, fn), "w", encoding="utf-8") as f:
             f.write(h)
@@ -424,7 +487,7 @@ def main():
     robots = "# Search engines and AI search assistants are welcome.\nUser-agent: *\nAllow: /\nDisallow: /admin/\n"
     if DOMAIN:
         robots += f"\nSitemap: {DOMAIN}/sitemap.xml\n"
-        urls = "".join(f"<url><loc>{DOMAIN}/{'' if fn == 'index.html' else fn}</loc></url>" for fn in pages)
+        urls = "".join(f"<url><loc>{DOMAIN}/{'' if fn == 'index.html' else fn}</loc></url>" for fn in pages if fn not in DRAFT_PAGES)
         with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
             f.write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
     with open(os.path.join(OUT, "robots.txt"), "w") as f:
